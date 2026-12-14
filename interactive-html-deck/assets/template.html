@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-mode="doc" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive HTML Deck - Design System Reference</title>
+  <link rel="stylesheet" href="./design-system.css" />
+</head>
+<body>
+  <div class="ds-progress"><div class="ds-progress__bar"></div></div>
+
+  <header class="ds-topbar">
+    <div class="ds-topbar__brand">
+      <span class="ds-topbar__dot" aria-hidden="true"></span>
+      <span>Editorial Tech Deck</span>
+    </div>
+    <nav class="ds-topbar__nav" aria-label="Navegação de seções"></nav>
+    <div class="ds-topbar__actions">
+      <div class="ds-segmented" role="group" aria-label="Modo de visualização">
+        <button type="button" class="ds-segmented__btn is-active" data-set-mode="doc">Documento</button>
+        <button type="button" class="ds-segmented__btn" data-set-mode="slides">Slides</button>
+      </div>
+      <button type="button" class="ds-icon-btn" data-toggle-theme title="Alternar tema (T)">Escuro</button>
+      <button type="button" class="ds-icon-btn" data-print title="Imprimir / Salvar PDF">PDF</button>
+    </div>
+  </header>
+
+  <main class="ds-deck">
+    <section class="ds-section" id="visao-geral" data-title="Visão Geral">
+      <div class="ds-section__inner">
+        <div class="ds-hero">
+          <div class="ds-meta-row">
+            <span class="ds-badge ds-badge--accent">Design System v1.0</span>
+            <span class="ds-badge">Dual-Mode: Documento + Slides</span>
+            <span class="ds-badge ds-badge--success">Zero Dependências</span>
+          </div>
+          <h1 class="ds-hero__title">Apresentações Técnicas Interativas em HTML</h1>
+          <p class="ds-hero__lead">
+            Uma base reutilizável para detalhar evoluções de plataforma, arquiteturas em camadas, pipelines com checkpoints e matrizes de precedência. Alterne entre leitura contínua e slides em tela cheia pressionando <kbd>M</kbd>.
+          </p>
+          <div class="ds-kpi-grid">
+            <div class="ds-kpi">
+              <span class="ds-kpi__label">Arquétipo 1</span>
+              <span class="ds-kpi__value">Timeline em Fases</span>
+              <span class="ds-kpi__note">Contraste visual entre eras com filtro e inspetor de marcos.</span>
+            </div>
+            <div class="ds-kpi">
+              <span class="ds-kpi__label">Arquétipo 2</span>
+              <span class="ds-kpi__value">Arquitetura + Hooks</span>
+              <span class="ds-kpi__note">Roteamento natural, estágios e checkpoints interativos.</span>
+            </div>
+            <div class="ds-kpi">
+              <span class="ds-kpi__label">Arquétipo 3</span>
+              <span class="ds-kpi__value">Matriz de Precedência</span>
+              <span class="ds-kpi__note">Composição Base + Override com filtros por regra de merge.</span>
+            </div>
+            <div class="ds-kpi">
+              <span class="ds-kpi__label">Atalhos</span>
+              <span class="ds-kpi__value">M / T / G / F</span>
+              <span class="ds-kpi__note">Modo, Tema, Grade de Slides e Tela Cheia pelo teclado.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="timeline" data-title="Evolução em Fases">
+      <div class="ds-section__inner">
+        <div class="ds-section__header">
+          <span class="ds-eyebrow">Arquétipo 01 · Linha do Tempo Interativa</span>
+          <h2 class="ds-title">Evolução em Fases: Da Base Consolidada à Nova Arquitetura</h2>
+          <p class="ds-subtitle">
+            Agrupe marcos em faixas semânticas (cinza para amadurecimento incremental, azul para salto estrutural). Clique em qualquer marco para inspecionar contexto e comandos.
+          </p>
+        </div>
+
+        <div class="ds-timeline">
+          <div class="ds-filters">
+            <button type="button" class="ds-filter-btn is-active" data-phase-filter="all">Todas as Fases</button>
+            <button type="button" class="ds-filter-btn" data-phase-filter="phase-1"><span class="ds-dot"></span> Fase 1: Amadurecimento</button>
+            <button type="button" class="ds-filter-btn" data-phase-filter="phase-2"><span class="ds-dot ds-dot--accent"></span> Fase 2: Nova Arquitetura</button>
+          </div>
+
+          <div class="ds-phases">
+            <div class="ds-phase ds-phase--neutral" data-phase="phase-1">
+              <div class="ds-phase__head">
+                <h3 class="ds-phase__title">Fase 1 · Fundações e Observabilidade</h3>
+                <span class="ds-phase__range">v1.5 -&gt; v1.17</span>
+              </div>
+              <div class="ds-milestones">
+                <button type="button" class="ds-milestone"
+                  data-detail-meta="Fase 1 · Marco Base"
+                  data-detail-title="v1.6 - Revisão Coerente de Artefatos"
+                  data-detail-body="Introduziu a auditoria contínua entre proposta, especificações e tarefas para evitar deriva durante o planejamento."
+                  data-detail-code="# Inspecionar status e diffs no terminal&#10;openspec status --all&#10;openspec show minha-feature --diff">
+                  <div class="ds-milestone__top">
+                    <span class="ds-milestone__ver">v1.6</span>
+                    <span class="ds-badge">Workflow</span>
+                  </div>
+                  <div class="ds-milestone__title">Revisão Coerente</div>
+                  <p class="ds-milestone__summary">Reconcilia lacunas e contradições antes da implementação.</p>
+                </button>
+
+                <button type="button" class="ds-milestone"
+                  data-detail-meta="Fase 1 · Distribuição"
+                  data-detail-title="v1.15 - Binário Standalone e Dry-Run"
+                  data-detail-body="Eliminou a dependência obrigatória do runtime Node.js com binário nativo e trouxe pré-visualização segura de atualizações."
+                  data-detail-code="# Pré-visualizar alterações sem tocar no disco&#10;openspec update --dry-run --json">
+                  <div class="ds-milestone__top">
+                    <span class="ds-milestone__ver">v1.15</span>
+                    <span class="ds-badge ds-badge--success">Standalone</span>
+                  </div>
+                  <div class="ds-milestone__title">Binário Nativo</div>
+                  <p class="ds-milestone__summary">Instalação sem Node.js e simulação com --dry-run.</p>
+                </button>
+              </div>
+            </div>
+
+            <div class="ds-phase ds-phase--accent" data-phase="phase-2">
+              <div class="ds-phase__head">
+                <h3 class="ds-phase__title">Fase 2 · Skills Globais, Roteamento e Governança</h3>
+                <span class="ds-phase__range">v2.0 -&gt; v2.4</span>
+              </div>
+              <div class="ds-milestones">
+                <button type="button" class="ds-milestone is-selected"
+                  data-detail-meta="Fase 2 · Breaking Change"
+                  data-detail-title="v2.0 - Skills Únicas em .agents/skills/"
+                  data-detail-body="Aposentou comandos duplicados por IDE e consolidou todos os fluxos em uma única pasta canônica de Skills compartilhadas."
+                  data-detail-code="# Novo padrão de invocação unificado&#10;/openspec-propose&#10;/openspec-apply-change">
+                  <div class="ds-milestone__top">
+                    <span class="ds-milestone__ver">v2.0</span>
+                    <span class="ds-badge ds-badge--danger">Breaking</span>
+                  </div>
+                  <div class="ds-milestone__title">Skills Unificadas</div>
+                  <p class="ds-milestone__summary">Fim do /opsx:* e redução drástica de arquivos duplicados.</p>
+                </button>
+
+                <button type="button" class="ds-milestone"
+                  data-detail-meta="Fase 2 · Experiência + Escala"
+                  data-detail-title="v2.2 a v2.4 - Roteador, Hooks e Presets"
+                  data-detail-body="Adicionou o roteador em linguagem natural /openspec, Lifecycle Actions em 6 checkpoints e Presets versionados via Git."
+                  data-detail-code="# Vincular preset compartilhado entre repositórios&#10;openspec preset add strict-tdd https://github.com/org/presets">
+                  <div class="ds-milestone__top">
+                    <span class="ds-milestone__ver">v2.4</span>
+                    <span class="ds-badge ds-badge--accent">Governança</span>
+                  </div>
+                  <div class="ds-milestone__title">Roteador + Presets</div>
+                  <p class="ds-milestone__summary">Despacho natural, hooks nativos e reuso multi-repo.</p>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-inspector" aria-live="polite">
+            <div>
+              <div class="ds-inspector__meta"></div>
+              <div class="ds-inspector__title"></div>
+              <p class="ds-inspector__body"></p>
+            </div>
+            <pre class="ds-inspector__code"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="arquitetura" data-title="Arquitetura &amp; Hooks">
+      <div class="ds-section__inner">
+        <div class="ds-section__header">
+          <span class="ds-eyebrow">Arquétipo 02 · Fluxo em Camadas e Checkpoints</span>
+          <h2 class="ds-title">Roteamento Natural e Execução Guiada por Checkpoints</h2>
+          <p class="ds-subtitle">
+            Demonstre como um ponto de entrada único despacha um pipeline com gatilhos acoplados. Clique nos nós ou hooks para detalhar cada comportamento.
+          </p>
+        </div>
+
+        <div class="ds-arch">
+          <div class="ds-layer">
+            <div class="ds-layer__label">
+              <span>Camada 1 · Entrada e Despacho</span>
+              <span class="ds-badge ds-badge--purple">Linguagem Natural</span>
+            </div>
+            <div class="ds-router-bar">
+              <button type="button" class="ds-node"
+                data-detail-meta="Entrada do Usuário"
+                data-detail-title="Intenção em Linguagem Natural"
+                data-detail-body="O usuário descreve o objetivo sem precisar memorizar nomes individuais de skills ou etapas intermediárias."
+                data-detail-code="/openspec verifique add-auth e depois arquive">
+                <span class="ds-node__tag">INPUT</span>
+                <span class="ds-node__title">Pedido Composto</span>
+                <span class="ds-node__desc">Status, proposta ou cadeia de ações</span>
+              </button>
+              <div class="ds-arrow" aria-hidden="true">-&gt;</div>
+              <button type="button" class="ds-node ds-node--primary is-selected"
+                data-detail-meta="Camada de Orquestração"
+                data-detail-title="Roteador Central (/openspec)"
+                data-detail-body="Identifica a skill adequada, responde consultas de leitura diretamente ou encadeia múltiplas etapas pausando sempre que houver aprovação humana."
+                data-detail-code="1. Dispatch -> seleciona skill exata&#10;2. Read-only -> resume status atual&#10;3. Chain -> executa em sequência com pausas">
+                <span class="ds-node__tag">ROUTER</span>
+                <span class="ds-node__title">Despachante /openspec</span>
+                <span class="ds-node__desc">Resolve skill, contexto e referências sob demanda</span>
+              </button>
+              <div class="ds-arrow" aria-hidden="true">-&gt;</div>
+              <button type="button" class="ds-node"
+                data-detail-meta="Contexto Sob Demanda"
+                data-detail-title="Carregamento de references/"
+                data-detail-body="Arquivos auxiliares ao lado do SKILL.md só são lidos quando a tarefa atual demanda detalhes específicos, preservando a janela de contexto."
+                data-detail-code=".agents/skills/minha-skill/&#10;├── SKILL.md&#10;└── references/&#10;    └── checklist.md">
+                <span class="ds-node__tag">LAZY LOAD</span>
+                <span class="ds-node__title">Pasta references/</span>
+                <span class="ds-node__desc">Detalhe técnico carregado apenas quando necessário</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ds-layer">
+            <div class="ds-layer__label">
+              <span>Camada 2 · Ciclo de Vida e Checkpoints (Lifecycle Actions)</span>
+              <span class="ds-meta-row">
+                <span class="ds-badge ds-badge--success">auto</span>
+                <span class="ds-badge ds-badge--warn">suggest</span>
+              </span>
+            </div>
+            <div class="ds-pipeline">
+              <div class="ds-stage">
+                <div class="ds-stage__head">
+                  <span class="ds-stage__step">ETAPA 01</span>
+                  <span class="ds-badge">Planejar</span>
+                </div>
+                <div class="ds-stage__name">Criação (Create)</div>
+                <div class="ds-hooks">
+                  <button type="button" class="ds-hook"
+                    data-detail-meta="Hook · Pré-Criação"
+                    data-detail-title="change.create.before"
+                    data-detail-body="Executa antes de gerar a proposta. Ideal para validar nomenclatura, consultar ADRs ou buscar contexto de issues."
+                    data-detail-code="on: change.create.before&#10;mode: auto">
+                    <span class="ds-hook__id">change.create.before</span>
+                    <span class="ds-badge ds-badge--success">auto</span>
+                  </button>
+                  <button type="button" class="ds-hook"
+                    data-detail-meta="Hook · Pós-Criação"
+                    data-detail-title="change.create.completed"
+                    data-detail-body="Sugere ações após o desenho estar pronto, como abrir um draft de PR ou compartilhar o resumo com o time."
+                    data-detail-code="on: change.create.completed&#10;mode: suggest">
+                    <span class="ds-hook__id">change.create.completed</span>
+                    <span class="ds-badge ds-badge--warn">suggest</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ds-stage">
+                <div class="ds-stage__head">
+                  <span class="ds-stage__step">ETAPA 02</span>
+                  <span class="ds-badge ds-badge--accent">Implementar</span>
+                </div>
+                <div class="ds-stage__name">Aplicação (Apply)</div>
+                <div class="ds-hooks">
+                  <button type="button" class="ds-hook"
+                    data-detail-meta="Hook · Pré-Aplicação"
+                    data-detail-title="change.apply.before"
+                    data-detail-body="Move automaticamente a issue vinculada para In Progress antes de modificar arquivos de código."
+                    data-detail-code="on: change.apply.before&#10;mode: auto">
+                    <span class="ds-hook__id">change.apply.before</span>
+                    <span class="ds-badge ds-badge--success">auto</span>
+                  </button>
+                  <button type="button" class="ds-hook"
+                    data-detail-meta="Hook · Pós-Aplicação"
+                    data-detail-title="change.apply.completed"
+                    data-detail-body="Sugere rodar uma bateria complementar de revisão ou atualizar documentação de API após concluir as tarefas."
+                    data-detail-code="on: change.apply.completed&#10;mode: suggest">
+                    <span class="ds-hook__id">change.apply.completed</span>
+                    <span class="ds-badge ds-badge--warn">suggest</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ds-stage">
+                <div class="ds-stage__head">
+                  <span class="ds-stage__step">ETAPA 03</span>
+                  <span class="ds-badge ds-badge--success">Consolidar</span>
+                </div>
+                <div class="ds-stage__name">Arquivamento (Archive)</div>
+                <div class="ds-hooks">
+                  <button type="button" class="ds-hook"
+                    data-detail-meta="Hook · Pré-Arquivamento"
+                    data-detail-title="change.archive.before"
+                    data-detail-body="Verifica aderência final antes de mesclar os deltas nas especificações canônicas."
+                    data-detail-code="on: change.archive.before&#10;mode: auto">
+                    <span class="ds-hook__id">change.archive.before</span>
+                    <span class="ds-badge ds-badge--success">auto</span>
+                  </button>
+                  <button type="button" class="ds-hook"
+                    data-detail-meta="Hook · Pós-Arquivamento"
+                    data-detail-title="change.archive.completed"
+                    data-detail-body="Rascunha notas de release com base nos artefatos arquivados e aguarda aprovação antes de qualquer publicação."
+                    data-detail-code="on: change.archive.completed&#10;mode: suggest">
+                    <span class="ds-hook__id">change.archive.completed</span>
+                    <span class="ds-badge ds-badge--warn">suggest</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-inspector" aria-live="polite">
+            <div>
+              <div class="ds-inspector__meta"></div>
+              <div class="ds-inspector__title"></div>
+              <p class="ds-inspector__body"></p>
+            </div>
+            <pre class="ds-inspector__code"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="precedencia" data-title="Matriz de Precedência">
+      <div class="ds-section__inner" data-matrix-scope>
+        <div class="ds-section__header">
+          <span class="ds-eyebrow">Arquétipo 03 · Composição e Regras de Mesclagem</span>
+          <h2 class="ds-title">Precedência: Preset Compartilhado vs. Configuração Local</h2>
+          <p class="ds-subtitle">Use esta matriz para explicar como camadas de configuração, políticas ou heranças se combinam em tempo de execução.</p>
+        </div>
+
+        <div class="ds-filters">
+          <button type="button" class="ds-filter-btn is-active" data-rule-filter="all">Todas as Regras</button>
+          <button type="button" class="ds-filter-btn" data-rule-filter="merge"><span class="ds-dot ds-dot--success"></span> Concatena / Mescla</button>
+          <button type="button" class="ds-filter-btn" data-rule-filter="override"><span class="ds-dot ds-dot--warn"></span> Override Local</button>
+          <button type="button" class="ds-filter-btn" data-rule-filter="strict"><span class="ds-dot ds-dot--danger"></span> Validação Estrita</button>
+        </div>
+
+        <div class="ds-matrix-wrap">
+          <div class="ds-matrix-scroll">
+            <table class="ds-matrix">
+              <thead>
+                <tr>
+                  <th>Propriedade</th>
+                  <th>Camada Base (Preset)</th>
+                  <th>Camada Local (config.yaml)</th>
+                  <th>Regra de Resolução</th>
+                  <th>Resultado Efetivo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-rule="override">
+                  <td><code>schema</code></td>
+                  <td>Obrigatório no preset (ex: <code>strict-tdd</code>)</td>
+                  <td>Opcional no projeto</td>
+                  <td><span class="ds-badge ds-badge--warn">Override Local</span></td>
+                  <td>Valor local vence se declarado; caso contrário usa o do preset.</td>
+                </tr>
+                <tr data-rule="merge">
+                  <td><code>rules</code></td>
+                  <td>Padrões globais da organização</td>
+                  <td>Diretrizes específicas do serviço</td>
+                  <td><span class="ds-badge ds-badge--success">Mescla por Artefato</span></td>
+                  <td>Regras locais são anexadas após as regras herdadas do preset.</td>
+                </tr>
+                <tr data-rule="override">
+                  <td><code>context</code></td>
+                  <td>Não extraído por padrão</td>
+                  <td>Fatos permanentes do repositório</td>
+                  <td><span class="ds-badge ds-badge--warn">Exclusivo Local</span></td>
+                  <td>Mantido isolado por projeto para preservar contexto de domínio.</td>
+                </tr>
+                <tr data-rule="strict">
+                  <td><code>lifecycle.actions</code></td>
+                  <td>Ações reutilizáveis por <code>id</code></td>
+                  <td>Ações adicionais do projeto</td>
+                  <td><span class="ds-badge ds-badge--danger">Bloqueia Colisão</span></td>
+                  <td>União válida apenas se todos os IDs forem únicos; colisão interrompe execução.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="padroes" data-title="Comparação &amp; Código">
+      <div class="ds-section__inner">
+        <div class="ds-section__header">
+          <span class="ds-eyebrow">Arquétipo 04 · Bento, Snippets e Callouts</span>
+          <h2 class="ds-title">Comparação Direta e Blocos Acionáveis</h2>
+          <p class="ds-subtitle">Combine cartões comparativos com blocos de código copiáveis e alertas semânticos para fechar o raciocínio com passos concretos.</p>
+        </div>
+
+        <div class="ds-grid-2">
+          <div class="ds-card">
+            <div class="ds-card__head">
+              <h3 class="ds-card__title">Modo Documento (<code>data-mode="doc"</code>)</h3>
+              <span class="ds-badge ds-badge--accent">Leitura &amp; PDF</span>
+            </div>
+            <ul class="ds-list">
+              <li>Fluxo vertical contínuo com barra superior fixa e navegação por âncoras.</li>
+              <li>Ideal para revisões assíncronas, RFCs, tutoriais e exportação limpa via <code>Ctrl+P</code>.</li>
+              <li>Barra de progresso no topo acompanha a rolagem automaticamente.</li>
+            </ul>
+          </div>
+          <div class="ds-card">
+            <div class="ds-card__head">
+              <h3 class="ds-card__title">Modo Slides (<code>data-mode="slides"</code>)</h3>
+              <span class="ds-badge ds-badge--purple">Apresentação Live</span>
+            </div>
+            <ul class="ds-list">
+              <li>Cada <code>&lt;section class="ds-section"&gt;</code> ocupa 100% da viewport.</li>
+              <li>Navegação por setas, espaço, toque (swipe) e grade geral de slides (<code>G</code>).</li>
+              <li>HUD flutuante minimalista com contador, alternância de tema e tela cheia (<code>F</code>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="height: 1rem;"></div>
+
+        <div class="ds-grid-2">
+          <div class="ds-code">
+            <div class="ds-code__bar">
+              <span>Exemplo · Abrir direto em Slides</span>
+              <button type="button" class="ds-code__copy">Copiar</button>
+            </div>
+            <pre><code># Abrir via query string direto no modo apresentação
+demo-standalone.html?mode=slides#arquitetura
+
+# Atalhos de teclado globais
+M -&gt; Alternar Documento / Slides
+T -&gt; Alternar Tema Claro / Escuro
+G -&gt; Abrir Grade de Slides (no modo Slides)
+F -&gt; Tela Cheia</code></pre>
+          </div>
+
+          <div class="ds-callout ds-callout--warn">
+            <span class="ds-callout__title">Boas práticas para manter slides limpos</span>
+            <p>
+              Se uma seção precisar de mais de 4 cartões ou uma tabela longa, divida o conteúdo em duas seções consecutivas ou transfira detalhes extras para os atributos <code>data-detail-*</code> do painel inspetor.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="ds-slide-hud" role="toolbar" aria-label="Controles da apresentação">
+    <button type="button" class="ds-icon-btn" data-nav-prev title="Slide anterior">&larr;</button>
+    <span class="ds-slide-counter" data-ds-counter>01 / 05</span>
+    <button type="button" class="ds-icon-btn" data-nav-next title="Próximo slide">&rarr;</button>
+    <span class="ds-hud-sep" aria-hidden="true"></span>
+    <button type="button" class="ds-icon-btn" data-toggle-overview title="Grade de slides (G)">Grade</button>
+    <button type="button" class="ds-icon-btn" data-set-mode="doc" title="Voltar para modo documento (M)">Doc</button>
+    <button type="button" class="ds-icon-btn" data-toggle-theme title="Alternar tema (T)">Escuro</button>
+    <button type="button" class="ds-icon-btn" data-toggle-fullscreen title="Tela cheia (F)">Tela Cheia</button>
+  </div>
+
+  <div class="ds-overview" role="dialog" aria-modal="true" aria-label="Visão geral dos slides">
+    <div class="ds-overview__header">
+      <h2>Visão Geral dos Slides</h2>
+      <button type="button" class="ds-icon-btn" data-toggle-overview>Fechar (Esc)</button>
+    </div>
+    <div class="ds-overview__grid"></div>
+  </div>
+
+  <script src="./deck-runtime.js"></script>
+</body>
+</html>
